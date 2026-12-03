@@ -10,7 +10,7 @@
 <body>
 <div class="row">
 <div class="col-6">
-<img src="<%= request.getContextPath() %>/img/d.jpg"
+<img src="img/d.jpg"
      alt="Image"
      width="100"
      height="100">
