@@ -7,13 +7,13 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/f")
+@WebServlet("/")
 public class MainController extends HttpServlet {
 	
 	// =>get info =>backend to fd
 	@Override
 	public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException {
-		response.sendRedirect("Adminlogin.jsp");// new page
+		response.sendRedirect(request.getContextPath()+"/Adminlogin.jsp");// new page
 	}
 
 }
