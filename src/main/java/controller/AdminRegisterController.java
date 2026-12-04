@@ -25,13 +25,19 @@ public class AdminRegisterController extends HttpServlet{
 	String password=request.getParameter("password");//4=>jsp
 	Adminmodel adminmodel= new Adminmodel(id, name, role, password);//=>constructor
 String result	=adminService.adminregisterlogic(adminmodel);
+
+if(result.equals("Staff register successfull")) {
+	response.sendRedirect("Adminlogin.jsp");
+}else {
+
 	response.setContentType("text/html"); //=>html page
 	PrintWriter out=response.getWriter();//=>message
 	out.println("<h1 style='color:green'>"+result+"</h1>");
 	
-		
+}
 	}
 	
 	
 
 }
+

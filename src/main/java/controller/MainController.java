@@ -13,7 +13,7 @@ public class MainController extends HttpServlet {
 	// =>get info =>backend to fd
 	@Override
 	public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException {
-		response.sendRedirect(request.getContextPath()+"/Adminlogin.jsp");// new page
+		response.sendRedirect("Adminlogin.jsp");// new page
 	}
 
 }

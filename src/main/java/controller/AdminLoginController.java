@@ -25,9 +25,15 @@ public class AdminLoginController extends HttpServlet{
 		AdminService adminService= new AdminService();
 String	result	=adminService.loginlogic(adminmodel);
 
-		response.setContentType("text/html");
-	PrintWriter out	=response.getWriter();
-	out.println("<h1>"+result+"</h1>");
+
+if(result.equals("login successfull")) {
+	response.sendRedirect("Addappointment.jsp");
+	
+}else {
+	response.setContentType("text/html");
+PrintWriter out	=response.getWriter();
+out.println("<h1>"+result+"</h1>");
+}
 		
 	}
 

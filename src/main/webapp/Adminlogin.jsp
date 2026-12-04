@@ -9,11 +9,11 @@
 </head>
 <body>
 <div class="row">
-<div class="col-6">
-<img src="img/d.jpg"
+<div class="col-6 p-5">
+<img class="ms-5" src="img/d.jpg"
      alt="Image"
-     width="100"
-     height="100">
+     width="300"
+     height="300">
 
 </div>
 <div class="col-6">
