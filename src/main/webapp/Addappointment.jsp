@@ -8,6 +8,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body>
+<a href="displaybooking" class="btn btn-warning">Back</a>
 <form method="post" action="Addappoinment"  class="container border border-warning mt-3 p-3 rounded-2 " style="width: 350px">
 <p class="h4 text-center">Add Doctor Appointment</p>
 

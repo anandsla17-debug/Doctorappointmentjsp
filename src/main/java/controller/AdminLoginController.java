@@ -27,7 +27,7 @@ String	result	=adminService.loginlogic(adminmodel);
 
 
 if(result.equals("login successfull")) {
-	response.sendRedirect("Addappointment.jsp");
+	response.sendRedirect("displaybooking");
 	
 }else {
 	response.setContentType("text/html");

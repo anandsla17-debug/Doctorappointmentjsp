@@ -24,9 +24,14 @@ public class PatientAddController extends HttpServlet{
  PatientServices patientServices= new PatientServices();
  
 String output =patientServices.Addappointment(patientmodel);
+if(output.equals("Appointment is added")) {
+	response.sendRedirect("displaybooking");
+}
+else{
  response.setContentType("text/html");
 PrintWriter out =response.getWriter();
 out.println("<h1>"+output+"</h1>");
+}
  
  
 	}

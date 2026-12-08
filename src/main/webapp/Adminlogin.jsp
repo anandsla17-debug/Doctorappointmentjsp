@@ -10,6 +10,7 @@
 <body>
 <div class="row">
 <div class="col-6 p-5">
+
 <img class="ms-5" src="img/d.jpg"
      alt="Image"
      width="300"

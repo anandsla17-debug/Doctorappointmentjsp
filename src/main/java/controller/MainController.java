@@ -6,13 +6,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/")
+@WebServlet("/home")
 public class MainController extends HttpServlet {
 	
 	// =>get info =>backend to fd
 	@Override
-	public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException {
+	public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException { 
 		response.sendRedirect("Adminlogin.jsp");// new page
 	}
 

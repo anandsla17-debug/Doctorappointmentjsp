@@ -2,7 +2,10 @@ package service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
 
 import model.Patientmodel;
 
@@ -33,5 +36,29 @@ public String Addappointment(Patientmodel patientmodel) {
 		response=e.getMessage();
 	}
 	return response;
+}
+
+String display="select * from patienttable";
+public ArrayList<Patientmodel> displayallappoinment() {
+	ArrayList<Patientmodel> tranfer= new ArrayList<>();
+	try {
+		Statement st= conn.createStatement();
+	      ResultSet rs       = st.executeQuery(display);
+	      while(rs.next()) {
+	    	 Patientmodel setdata= new Patientmodel();
+	    	 setdata.setToken(rs.getInt("token"));
+	    	 setdata.setAge(rs.getByte("age"));
+	    	 setdata.setDoctorname(rs.getString("doctorname"));
+	    	 setdata.setPatientname(rs.getString("patientname"));
+	    	 setdata.setTiming(rs.getString("timing"));
+	    	 setdata.setProblem(rs.getString("problem"));
+	    	 setdata.setPhoneno(rs.getLong("phoneno"));
+	    	 tranfer.add(setdata);  
+	      }
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+	System.out.println(e.getMessage());
+	}
+	return tranfer;
 }
 }
