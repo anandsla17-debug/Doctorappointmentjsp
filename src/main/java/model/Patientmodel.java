@@ -3,6 +3,7 @@ package model;
 public class Patientmodel {
 	
 	private int token; 
+	private int newtoken;
 	private String patientname;
 	private byte age;
 	private long phoneno;
@@ -21,7 +22,20 @@ public class Patientmodel {
 		this.timing = timing;
 	}
 	
-	
+	// new constructor
+	public Patientmodel(int token, int newtoken, String patientname, byte age, long phoneno, String problem,
+			String doctorname, String timing) {
+		this.token = token;
+		this.newtoken = newtoken;
+		this.patientname = patientname;
+		this.age = age;
+		this.phoneno = phoneno;
+		this.problem = problem;
+		this.doctorname = doctorname;
+		this.timing = timing;
+	}
+
+
 	public Patientmodel() {
 	}
 
@@ -67,6 +81,16 @@ public class Patientmodel {
 	}
 	public void setTiming(String timing) {
 		this.timing = timing;
+	}
+
+
+	public int getNewtoken() {
+		return newtoken;
+	}
+
+
+	public void setNewtoken(int newtoken) {
+		this.newtoken = newtoken;
 	} 
 
 }

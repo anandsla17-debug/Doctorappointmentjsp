@@ -14,7 +14,7 @@ public class PatientServices {
 String insert ="insert into patienttable(patientname,age,phoneno,"
 		+ "problem,doctorname,timing) value(?,?,?,?,?,?)";	
 Dbconnection dbconnection= new Dbconnection();
-Connection conn= dbconnection.dbconnection();
+Connection conn= dbconnection.dbconnection();// url,username,password
 public String Addappointment(Patientmodel patientmodel) {
 	String response=null;
 	try {
@@ -61,4 +61,36 @@ public ArrayList<Patientmodel> displayallappoinment() {
 	}
 	return tranfer;
 }
+String update="update patienttable set  token=?,patientname=?,age=?,phoneno=?,problem=?,doctorname=?,"
+		+ "timing=? where token=?";
+
+public String appointmentupatelogic(Patientmodel patientmodel) {
+	String response=null;
+	try {
+		PreparedStatement ps=conn.prepareStatement(update);
+		ps.setInt(1,patientmodel.getNewtoken());// new token
+		ps.setString(2, patientmodel.getPatientname());
+		ps.setByte(3, patientmodel.getAge());
+		ps.setLong(4, patientmodel.getPhoneno());
+		ps.setString(5, patientmodel.getProblem());
+		ps.setString(6, patientmodel.getDoctorname());
+		ps.setString(7, patientmodel.getTiming());
+		ps.setInt(8, patientmodel.getToken());// old token
+		
+		
+    int row = ps.executeUpdate(); //=> token =>1 or token=0
+    if(row==1) {
+    	response="patient appointment is updated";
+    }else {
+    	response="patient token is not found";
+    }
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+		System.out.println(e.getMessage());
+		response=e.getMessage();
+	}
+	
+	return response;
+}
+
 }
