@@ -13,6 +13,7 @@
 <div class="p-5">
 <a href="Addappointment.jsp" class="btn btn-success mb-2">Add appointment</a>
 <a href="Patientupdate.jsp" class="btn btn-warning mb-2 ms-2">All Update appointment</a>
+<a href="Deleteappointment.jsp" class=" btn btn-secondary mb-2 ms-2">Delete</a>
 <a href="Adminlogin.jsp" class="btn btn-danger ms-2 mb-2">Logout</a>
 <table class="table border border-primary table-bordered">
 <tr>
