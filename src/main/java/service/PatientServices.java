@@ -92,5 +92,26 @@ public String appointmentupatelogic(Patientmodel patientmodel) {
 	
 	return response;
 }
-
+String delete="delete from patienttable where token=?";
+public String Deletelogic(Patientmodel patientmodel) {
+	String response=null;
+	try {
+		PreparedStatement ps=conn.prepareStatement(delete);
+		ps.setInt(1, patientmodel.getToken());
+		int row=ps.executeUpdate();
+		if(row==1) {
+			response="deleted";
+		}else {
+			response="token not found in the appointment";
+		}
+	} catch (SQLException e) {
+		// TODO Auto-generated catch block
+	System.out.println(e.getMessage());
+	response=e.getMessage();
+	}
+	
+	
+	return response;
+	
+}
 }
